@@ -3,284 +3,222 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Amazon Prime Day Deal</title>
+<title>Amazon Savings and Rewards</title>
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600;700&display=swap');
-
   :root {
     --amazon-orange: #FF9900;
     --amazon-dark: #131921;
     --amazon-blue: #146EB4;
+    --amazon-light: #F8F8F8;
     --white: #ffffff;
-    --light-bg: #F3F3F3;
-    --text-dark: #0F1111;
-    --text-mid: #565959;
-    --green: #067D62;
-    --red: #B12704;
+    --text-dark: #1A1A1A;
+    --text-mid: #555555;
+    --border: #E8E8E8;
+    --progress-bg: #E0E0E0;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
 
   body {
     font-family: 'Times New Roman', Times, serif;
-    background: var(--light-bg);
+    background: var(--amazon-light);
     color: var(--text-dark);
     min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px 16px;
   }
 
   .desktop-notice {
     display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0;
     background: var(--amazon-dark);
     color: white;
     text-align: center;
-    padding: 12px 16px;
+    padding: 10px 16px;
     font-size: 13px;
-    font-weight: 500;
+    z-index: 100;
     font-family: 'Times New Roman', Times, serif;
   }
 
   @media (min-width: 768px) {
     .desktop-notice { display: block; }
+    body { padding-top: 50px; }
   }
 
-  .top-bar {
-    background: var(--amazon-dark);
-    padding: 10px 16px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
+  .card {
+    background: var(--white);
+    border-radius: 14px;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: 0 4px 28px rgba(0,0,0,0.11);
+    overflow: hidden;
+  }
+
+  .card-header {
+    padding: 30px 24px 22px;
+    text-align: center;
+    border-bottom: 1px solid var(--border);
+    background: linear-gradient(160deg, #fffdf8 0%, var(--white) 100%);
   }
 
   .amazon-logo {
     display: flex;
     align-items: center;
-    gap: 4px;
-  }
-
-  .logo-text {
-    font-family: 'Bebas Neue', sans-serif;
-    color: var(--amazon-orange);
-    font-size: 28px;
-    letter-spacing: 1px;
-  }
-
-  .prime-badge {
-    background: var(--amazon-blue);
-    color: white;
-    font-size: 11px;
-    font-weight: 700;
-    padding: 4px 10px;
-    border-radius: 4px;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
-    font-family: 'Times New Roman', Times, serif;
-  }
-
-  .hero {
-    background: linear-gradient(135deg, var(--amazon-dark) 0%, #1a2634 60%, #0a1628 100%);
-    padding: 24px 16px 20px;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .hero::before {
-    content: '';
-    position: absolute;
-    top: -50%;
-    left: -50%;
-    width: 200%;
-    height: 200%;
-    background: radial-gradient(ellipse at center, rgba(255,153,0,0.08) 0%, transparent 60%);
-    pointer-events: none;
-  }
-
-  .prime-day-label {
-    display: inline-block;
-    background: var(--amazon-orange);
-    color: var(--amazon-dark);
-    font-size: 11px;
-    font-weight: 700;
-    padding: 4px 14px;
-    border-radius: 20px;
-    letter-spacing: 1.5px;
-    text-transform: uppercase;
-    margin-bottom: 12px;
-    font-family: 'Times New Roman', Times, serif;
-  }
-
-  .hero h1 {
-    font-family: 'Bebas Neue', sans-serif;
-    color: var(--white);
-    font-size: 36px;
-    line-height: 1.05;
-    letter-spacing: 1px;
-    margin-bottom: 8px;
-  }
-
-  .hero h1 span {
-    color: var(--amazon-orange);
-  }
-
-  .hero-sub {
-    color: rgba(255,255,255,0.75);
-    font-size: 14px;
-    font-weight: 400;
-    margin-bottom: 8px;
-    line-height: 1.5;
-    font-family: 'Times New Roman', Times, serif;
-  }
-
-  .urgency-bar {
-    background: var(--red);
-    padding: 10px 16px;
-    text-align: center;
-    display: flex;
-    align-items: center;
     justify-content: center;
-    gap: 8px;
+    gap: 4px;
+    margin-bottom: 3px;
   }
 
-  .urgency-bar span {
-    color: white;
-    font-size: 13px;
-    font-weight: 600;
+  .amazon-name {
     font-family: 'Times New Roman', Times, serif;
+    font-size: 30px;
+    font-weight: 900;
+    color: var(--amazon-dark);
+    letter-spacing: 1px;
   }
 
-  .pulse-dot {
-    width: 8px;
-    height: 8px;
-    background: white;
-    border-radius: 50%;
-    animation: pulse 1.5s infinite;
-    flex-shrink: 0;
+  .amazon-smile {
+    display: block;
+    width: 80px;
+    height: 10px;
+    margin: 2px auto 0;
+    position: relative;
   }
 
-  @keyframes pulse {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.5; transform: scale(0.8); }
+  .amazon-smile::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 10px;
+    border-bottom: 3px solid var(--amazon-orange);
+    border-radius: 0 0 50px 50px;
   }
 
-  .main-card {
-    background: white;
-    margin: 16px 14px;
-    border-radius: 12px;
-    box-shadow: 0 2px 12px rgba(0,0,0,0.1);
-    overflow: hidden;
-  }
-
-  .card-header {
-    background: linear-gradient(135deg, #f0f7ff 0%, #e8f4fd 100%);
-    padding: 18px 16px 14px;
-    border-bottom: 1px solid #d5e8f5;
-    text-align: center;
-  }
-
-  .step-indicator {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    background: var(--amazon-blue);
-    color: white;
+  .logo-sub {
     font-size: 11px;
-    font-weight: 700;
-    padding: 4px 12px;
-    border-radius: 20px;
-    margin-bottom: 10px;
-    letter-spacing: 0.5px;
+    letter-spacing: 3px;
     text-transform: uppercase;
-    font-family: 'Times New Roman', Times, serif;
-  }
-
-  .card-header h2 {
-    font-size: 20px;
-    font-weight: 700;
-    color: var(--text-dark);
-    line-height: 1.2;
-    margin-bottom: 4px;
-    font-family: 'Times New Roman', Times, serif;
-  }
-
-  .card-header p {
-    font-size: 13px;
     color: var(--text-mid);
+    margin-top: 6px;
+    margin-bottom: 22px;
     font-family: 'Times New Roman', Times, serif;
   }
 
-  .progress-section {
-    padding: 14px 16px;
-    border-bottom: 1px solid #f0f0f0;
-  }
-
-  .progress-label {
+  .progress-meta {
     display: flex;
     justify-content: space-between;
-    margin-bottom: 6px;
-  }
-
-  .progress-label span {
-    font-size: 12px;
+    font-size: 11px;
     color: var(--text-mid);
+    margin-bottom: 7px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
     font-family: 'Times New Roman', Times, serif;
   }
 
-  .progress-label .pct {
+  .progress-meta .pct {
     font-weight: 700;
-    color: var(--green);
+    color: var(--amazon-blue);
   }
 
   .progress-bar {
-    background: #e8e8e8;
-    height: 8px;
+    background: var(--progress-bg);
+    height: 7px;
     border-radius: 10px;
     overflow: hidden;
   }
 
   .progress-fill {
     height: 100%;
-    background: linear-gradient(90deg, var(--green), #0a9e78);
     border-radius: 10px;
-    width: 70%;
-    animation: fillProgress 1.2s ease-out forwards;
+    background: var(--amazon-orange);
+    transition: width 0.5s ease;
   }
 
-  @keyframes fillProgress {
-    from { width: 0%; }
-    to { width: 70%; }
+  .slide {
+    display: none;
+    padding: 30px 24px 26px;
   }
 
-  .steps-section {
-    padding: 16px;
-  }
+  .slide.active { display: block; }
 
-  .steps-title {
-    font-size: 13px;
+  .slide-question {
+    font-size: 20px;
     font-weight: 700;
-    color: var(--text-mid);
-    text-transform: uppercase;
-    letter-spacing: 0.8px;
-    margin-bottom: 14px;
+    color: var(--text-dark);
+    line-height: 1.3;
+    margin-bottom: 24px;
+    text-align: center;
     font-family: 'Times New Roman', Times, serif;
   }
 
-  .step-item {
+  .options {
     display: flex;
-    align-items: flex-start;
-    gap: 12px;
-    padding: 12px 0;
-    border-bottom: 1px solid #f5f5f5;
+    flex-direction: column;
+    gap: 11px;
   }
 
-  .step-item:last-child { border-bottom: none; }
+  .option-btn {
+    width: 100%;
+    background: var(--white);
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    padding: 15px 18px;
+    font-size: 15px;
+    font-family: 'Times New Roman', Times, serif;
+    color: var(--text-dark);
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.15s, background 0.15s, color 0.15s;
+  }
 
-  .step-num {
-    width: 32px;
-    height: 32px;
+  .option-btn:hover {
+    border-color: var(--amazon-orange);
+    background: #fffbf0;
+    color: var(--amazon-dark);
+  }
+
+  .option-btn.selected {
+    border-color: var(--amazon-orange);
+    background: var(--amazon-orange);
+    color: var(--amazon-dark);
+  }
+
+  .final-title {
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--amazon-dark);
+    text-align: center;
+    margin-bottom: 24px;
+    line-height: 1.25;
+    font-family: 'Times New Roman', Times, serif;
+  }
+
+  .steps-list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    margin-bottom: 28px;
+  }
+
+  .step-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--amazon-light);
+    border-radius: 8px;
+    padding: 13px 16px;
+  }
+
+  .step-circle {
+    width: 34px;
+    height: 34px;
     border-radius: 50%;
     background: var(--amazon-orange);
     color: var(--amazon-dark);
-    font-size: 14px;
+    font-size: 15px;
     font-weight: 800;
     display: flex;
     align-items: center;
@@ -289,49 +227,20 @@
     font-family: 'Times New Roman', Times, serif;
   }
 
-  .step-num.done {
-    background: var(--green);
-    color: white;
-  }
-
-  .step-content h3 {
-    font-size: 15px;
-    font-weight: 700;
+  .step-text {
+    font-size: 14px;
     color: var(--text-dark);
-    margin-bottom: 2px;
+    font-weight: 500;
     font-family: 'Times New Roman', Times, serif;
+    line-height: 1.35;
   }
 
-  .step-content p {
-    font-size: 12px;
-    color: var(--text-mid);
-    line-height: 1.4;
-    font-family: 'Times New Roman', Times, serif;
-  }
-
-  .step-tag {
-    display: inline-block;
-    background: #fff3cd;
-    color: #856404;
-    font-size: 10px;
-    font-weight: 700;
-    padding: 2px 7px;
+  .reward-highlight {
+    background: var(--amazon-orange);
+    color: var(--amazon-dark);
+    font-weight: 800;
+    padding: 2px 6px;
     border-radius: 4px;
-    margin-top: 4px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    font-family: 'Times New Roman', Times, serif;
-  }
-
-  .step-tag.blue {
-    background: #e8f0fe;
-    color: var(--amazon-blue);
-  }
-
-  .cta-section {
-    padding: 16px;
-    background: #fafafa;
-    border-top: 1px solid #f0f0f0;
   }
 
   .cta-btn {
@@ -343,14 +252,15 @@
     font-size: 17px;
     font-weight: 800;
     text-align: center;
-    padding: 16px;
-    border-radius: 10px;
-    letter-spacing: 0.3px;
-    transition: transform 0.1s, box-shadow 0.1s;
-    box-shadow: 0 4px 14px rgba(255,153,0,0.35);
+    padding: 17px;
+    border-radius: 8px;
+    font-family: 'Times New Roman', Times, serif;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
     position: relative;
     overflow: hidden;
-    font-family: 'Times New Roman', Times, serif;
+    cursor: pointer;
+    border: none;
   }
 
   .cta-btn::after {
@@ -367,178 +277,25 @@
     60%, 100% { left: 100%; }
   }
 
-  .cta-btn:active { transform: scale(0.98); }
-
-  .cta-sub {
+  .cta-note {
     text-align: center;
     font-size: 11px;
     color: var(--text-mid);
-    margin-top: 8px;
+    margin-top: 10px;
     font-family: 'Times New Roman', Times, serif;
   }
 
-  .trust-row {
-    display: flex;
-    justify-content: center;
-    gap: 16px;
-    padding: 12px 16px 0;
-    flex-wrap: wrap;
-  }
-
-  .trust-item {
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    font-size: 11px;
-    color: var(--text-mid);
-    font-weight: 500;
-    font-family: 'Times New Roman', Times, serif;
-  }
-
-  .trust-icon { font-size: 13px; }
-
-  .deals-preview {
-    margin: 0 14px 16px;
-    background: white;
-    border-radius: 12px;
-    padding: 16px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
-  }
-
-  .deals-title {
-    font-size: 14px;
-    font-weight: 700;
-    margin-bottom: 12px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    font-family: 'Times New Roman', Times, serif;
-  }
-
-  .deals-title span { color: var(--amazon-orange); }
-
-  .deal-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 9px 0;
-    border-bottom: 1px solid #f5f5f5;
-  }
-
-  .deal-row:last-child { border-bottom: none; }
-
-  .deal-name {
-    font-size: 13px;
-    font-weight: 500;
-    color: var(--text-dark);
-    font-family: 'Times New Roman', Times, serif;
-  }
-
-  .deal-prices {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .deal-original {
-    font-size: 12px;
-    color: var(--text-mid);
-    text-decoration: line-through;
-    font-family: 'Times New Roman', Times, serif;
-  }
-
-  .deal-new {
-    font-size: 14px;
-    font-weight: 800;
-    color: var(--red);
-    font-family: 'Times New Roman', Times, serif;
-  }
-
-  .deal-badge {
-    background: var(--red);
-    color: white;
-    font-size: 10px;
-    font-weight: 700;
-    padding: 2px 6px;
-    border-radius: 4px;
-    font-family: 'Times New Roman', Times, serif;
-  }
-
-  .faq-section {
-    margin: 0 14px 16px;
-    background: white;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
-  }
-
-  .faq-title {
-    padding: 14px 16px;
-    font-size: 14px;
-    font-weight: 700;
-    border-bottom: 1px solid #f0f0f0;
-    background: #fafafa;
-    font-family: 'Times New Roman', Times, serif;
-  }
-
-  .faq-item {
-    border-bottom: 1px solid #f5f5f5;
-    overflow: hidden;
-  }
-
-  .faq-item:last-child { border-bottom: none; }
-
-  .faq-q {
-    padding: 13px 16px;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--amazon-blue);
-    cursor: pointer;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    user-select: none;
-    font-family: 'Times New Roman', Times, serif;
-  }
-
-  .faq-q::after {
-    content: '+';
-    font-size: 18px;
-    font-weight: 400;
-    color: var(--text-mid);
-    transition: transform 0.2s;
-  }
-
-  .faq-item.open .faq-q::after {
-    transform: rotate(45deg);
-  }
-
-  .faq-a {
-    max-height: 0;
-    overflow: hidden;
-    transition: max-height 0.3s ease;
-    font-size: 13px;
-    color: var(--text-mid);
-    line-height: 1.6;
-    padding: 0 16px;
-    font-family: 'Times New Roman', Times, serif;
-  }
-
-  .faq-item.open .faq-a {
-    max-height: 200px;
-    padding: 0 16px 13px;
-  }
-
-  .footer {
+  .card-footer {
+    padding: 12px 24px;
+    border-top: 1px solid var(--border);
     text-align: center;
-    padding: 16px;
     font-size: 11px;
     color: var(--text-mid);
-    line-height: 1.6;
+    line-height: 1.7;
     font-family: 'Times New Roman', Times, serif;
   }
 
-  .footer a {
+  .card-footer a {
     color: var(--amazon-blue);
     text-decoration: none;
   }
@@ -550,185 +307,91 @@
   This page is best viewed on mobile. Visit this link on your phone for the best experience.
 </div>
 
-<div class="top-bar">
-  <div class="amazon-logo">
-    <span class="logo-text">amazon</span>
-  </div>
-  <div class="prime-badge">Prime Day 2026</div>
-</div>
+<div class="card">
 
-<div class="hero">
-  <div class="prime-day-label">Limited Time Event</div>
-  <h1>Unlock Your<br><span>Prime Day Deals</span></h1>
-  <p class="hero-sub">Exclusive access to thousands of deals for Prime members only</p>
-</div>
-
-<div class="urgency-bar">
-  <div class="pulse-dot"></div>
-  <span>Early deals are live now. Do not miss out</span>
-</div>
-
-<div class="main-card">
   <div class="card-header">
-    <div class="step-indicator">Step 1 Complete</div>
-    <h2>Complete Your Registration</h2>
-    <p>You are almost in. Finish setup to unlock your deals</p>
-  </div>
-
-  <div class="progress-section">
-    <div class="progress-label">
-      <span>Registration progress</span>
-      <span class="pct">70% complete</span>
+    <div class="amazon-logo">
+      <div class="amazon-name">amazon</div>
+    </div>
+    <div class="amazon-smile"></div>
+    <div class="logo-sub">Savings &amp; Rewards</div>
+    <div class="progress-meta">
+      <span>Progress</span>
+      <span class="pct" id="pct-label">17%</span>
     </div>
     <div class="progress-bar">
-      <div class="progress-fill"></div>
+      <div class="progress-fill" id="progress-fill" style="width:17%"></div>
     </div>
   </div>
 
-  <div class="steps-section">
-    <div class="steps-title">How It Works</div>
-
-    <div class="step-item">
-      <div class="step-num done">&#10003;</div>
-      <div class="step-content">
-        <h3>Tap Claim Now</h3>
-        <p>Access the Prime Day deals portal</p>
-        <span class="step-tag blue">Done</span>
-      </div>
-    </div>
-
-    <div class="step-item">
-      <div class="step-num">2</div>
-      <div class="step-content">
-        <h3>Enter Your Email and Basic Info</h3>
-        <p>Quick 30 second signup. No credit card needed to start</p>
-        <span class="step-tag">Next Step</span>
-      </div>
-    </div>
-
-    <div class="step-item">
-      <div class="step-num">3</div>
-      <div class="step-content">
-        <h3>Complete 3 to 5 Sponsored Deals</h3>
-        <p>Unlock your full Prime Day access by completing a few partner offers</p>
-      </div>
-    </div>
-
-    <div class="step-item">
-      <div class="step-num">4</div>
-      <div class="step-content">
-        <h3>Access All Prime Day Deals</h3>
-        <p>Shop thousands of deals across every category</p>
-      </div>
+  <div class="slide active" id="slide-1">
+    <div class="slide-question">How often do you shop on Amazon?</div>
+    <div class="options">
+      <button class="option-btn" onclick="selectOption(this, 1)">Every week</button>
+      <button class="option-btn" onclick="selectOption(this, 1)">A few times a month</button>
+      <button class="option-btn" onclick="selectOption(this, 1)">Only when needed</button>
+      <button class="option-btn" onclick="selectOption(this, 1)">Rarely</button>
     </div>
   </div>
 
-  <div class="cta-section">
-    <a href="https://trksy.org/aff_c?offer_id=1155&aff_id=62181" class="cta-btn">
-      Claim My Prime Day Access
+  <div class="slide" id="slide-2">
+    <div class="slide-question">What do you usually order on Amazon?</div>
+    <div class="options">
+      <button class="option-btn" onclick="selectOption(this, 2)">Electronics and Tech</button>
+      <button class="option-btn" onclick="selectOption(this, 2)">Home and Kitchen</button>
+      <button class="option-btn" onclick="selectOption(this, 2)">Clothing and Beauty</button>
+      <button class="option-btn" onclick="selectOption(this, 2)">Baby and Kids Items</button>
+    </div>
+  </div>
+
+  <div class="slide" id="slide-3">
+    <div class="final-title">You Are Almost Done &mdash; Claim Your Reward</div>
+    <div class="steps-list">
+      <div class="step-row">
+        <div class="step-circle">1</div>
+        <div class="step-text">Tap Claim Now below</div>
+      </div>
+      <div class="step-row">
+        <div class="step-circle">2</div>
+        <div class="step-text">Enter your email and basic details</div>
+      </div>
+      <div class="step-row">
+        <div class="step-circle">3</div>
+        <div class="step-text">Complete 3 to 5 sponsored offers</div>
+      </div>
+      <div class="step-row">
+        <div class="step-circle">4</div>
+        <div class="step-text">Receive your <span class="reward-highlight">$750 Amazon reward</span></div>
+      </div>
+    </div>
+    <a href="https://linkthem.net/aff_c?offer_id=1941&aff_id=62181" class="cta-btn">
+      Claim Now
     </a>
-    <p class="cta-sub">Free to join. Takes under 2 minutes</p>
-    <div class="trust-row">
-      <div class="trust-item"><span class="trust-icon">&#128274;</span> Secure</div>
-      <div class="trust-item"><span class="trust-icon">&#9889;</span> Instant Access</div>
-      <div class="trust-item"><span class="trust-icon">&#10003;</span> No Hidden Fees</div>
-    </div>
-  </div>
-</div>
-
-<div class="deals-preview">
-  <div class="deals-title">Early <span>Prime Day</span> Deals Live Now</div>
-
-  <div class="deal-row">
-    <div class="deal-name">Ninja Slushi Maker</div>
-    <div class="deal-prices">
-      <span class="deal-original">$239</span>
-      <span class="deal-new">$47</span>
-      <span class="deal-badge">80% OFF</span>
-    </div>
+    <p class="cta-note">Limited availability. New rewards released daily.</p>
   </div>
 
-  <div class="deal-row">
-    <div class="deal-name">Samsung 55 inch 4K TV</div>
-    <div class="deal-prices">
-      <span class="deal-original">$499</span>
-      <span class="deal-new">$89</span>
-      <span class="deal-badge">82% OFF</span>
-    </div>
+  <div class="card-footer">
+    Independent rewards site. Results may vary.<br>
+    <a href="#">Privacy Policy</a> &middot; <a href="#">Terms of Use</a>
   </div>
 
-  <div class="deal-row">
-    <div class="deal-name">Blackstone Griddle</div>
-    <div class="deal-prices">
-      <span class="deal-original">$399</span>
-      <span class="deal-new">$67</span>
-      <span class="deal-badge">83% OFF</span>
-    </div>
-  </div>
-
-  <div class="deal-row">
-    <div class="deal-name">Apple iPad A16</div>
-    <div class="deal-prices">
-      <span class="deal-original">$352</span>
-      <span class="deal-new">$62</span>
-      <span class="deal-badge">82% OFF</span>
-    </div>
-  </div>
-
-  <div class="deal-row">
-    <div class="deal-name">Dyson Airwrap</div>
-    <div class="deal-prices">
-      <span class="deal-original">$599</span>
-      <span class="deal-new">$79</span>
-      <span class="deal-badge">87% OFF</span>
-    </div>
-  </div>
-</div>
-
-<div class="faq-section">
-  <div class="faq-title">Frequently Asked Questions</div>
-
-  <div class="faq-item">
-    <div class="faq-q">Do I need an Amazon Prime membership?</div>
-    <div class="faq-a">No existing membership required. Complete the registration process and you will get full access to Prime Day deals through our portal.</div>
-  </div>
-
-  <div class="faq-item">
-    <div class="faq-q">Is this free to use?</div>
-    <div class="faq-a">Yes. Signing up is completely free. You will complete a few sponsored partner deals to unlock your full access. No hidden charges.</div>
-  </div>
-
-  <div class="faq-item">
-    <div class="faq-q">How long does registration take?</div>
-    <div class="faq-a">Most people complete registration in under 2 minutes. Just enter your basic info and follow the steps shown.</div>
-  </div>
-
-  <div class="faq-item">
-    <div class="faq-q">When do the deals expire?</div>
-    <div class="faq-a">Early deals are live now but quantities are limited. Register today to lock in your access before they are gone.</div>
-  </div>
-</div>
-
-<div style="padding: 0 14px 16px;">
-  <a href="https://trksy.org/aff_c?offer_id=1155&aff_id=62181" class="cta-btn" style="display:block; width:100%; background:var(--amazon-orange); color:var(--amazon-dark); text-decoration:none; font-size:16px; font-weight:800; text-align:center; padding:15px; border-radius:10px; font-family:'Times New Roman', Times, serif;">
-    Claim My Prime Day Access
-  </a>
-</div>
-
-<div class="footer">
-  Independent promotional site. Not affiliated with Amazon.<br>
-  <a href="#">Privacy Policy</a> &middot; <a href="#">Terms of Use</a>
 </div>
 
 <script>
-  document.querySelectorAll('.faq-q').forEach(q => {
-    q.addEventListener('click', () => {
-      const item = q.parentElement;
-      const wasOpen = item.classList.contains('open');
-      document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
-      if (!wasOpen) item.classList.add('open');
-    });
-  });
+  const progress = { 1: '17%', 2: '50%', 3: '100%' };
+
+  function selectOption(btn, slide) {
+    const opts = btn.parentElement.querySelectorAll('.option-btn');
+    opts.forEach(o => o.classList.remove('selected'));
+    btn.classList.add('selected');
+    setTimeout(() => {
+      const next = slide + 1;
+      document.getElementById('slide-' + slide).classList.remove('active');
+      document.getElementById('slide-' + next).classList.add('active');
+      document.getElementById('progress-fill').style.width = progress[next];
+      document.getElementById('pct-label').textContent = progress[next];
+    }, 280);
+  }
 </script>
 
 </body>
